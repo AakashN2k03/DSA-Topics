@@ -3,35 +3,33 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& numbers, int target) {
-        unordered_map<int, int> mpp;
+        int l,r;
+        l=0;
+        r=numbers.size()-1;
 
-        for (int i = 0; i < numbers.size(); i++) {
-            int complement = target - numbers[i];
-
-            if (mpp.find(complement) != mpp.end()) {
-                return {mpp[complement] + 1, i + 1}; // below is the reason for +1
+        while(l<=r)
+        {
+            int complement= numbers[l]+numbers[r];
+            if(complement>target)
+            {
+                r--;
+                continue;
+            }
+            if(complement<target)
+            {
+                l++;
+                continue;
+            }
+            if(complement==target)
+            {
+                return {l+1,r+1};
             }
 
-            mpp[numbers[i]] = i;
+            l++,r--;
         }
-
         return {};
     }
 };
 
-// Time:  O(n) 
-// Space: O(n)
-
-// ### Important: 0-Based vs 1-Based Indexing
-
-// - C++ vectors always use 0-based indexing.
-// - First element → index 0.
-// - Last element → index n-1.
-// - 1-based indexing means the first element is position 1.
-
-// NOTE:
-// Even if a problem asks for 1-based indexing, access the vector
-// using normal 0-based indexing.
-
-// Add +1 only when returning the indices if the problem requires
-// 1-based indexing.
+//  Time: O(n)
+//  Space: O(1)
