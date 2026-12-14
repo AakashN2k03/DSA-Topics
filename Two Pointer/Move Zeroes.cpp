@@ -9,8 +9,6 @@ public:
             if (nums[r] != 0) {
                 swap(nums[l], nums[r]);
                 l++;
-                r++;
-                continue;
             }
             r++;
         }
